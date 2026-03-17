@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Client Images</title>
+
+  <style>
+    :root{
+  /* Light, modern system */
+  --bg: #f6f8fc;
+  --panel: #ffffff;
+  --panel-2: #fbfcff;
+  --border: rgba(15,23,42,.10);
+
+  --text: rgba(15,23,42,.92);
+  --muted: rgba(15,23,42,.62);
+
+  --primary: #4f46e5;   /* indigo */
+  --primary-2: #818cf8; /* soft indigo */
+  --success: #16a34a;   /* green */
+  --danger: #dc2626;    /* red */
+  --warn: #d97706;      /* amber */
+
+  --shadow: 0 18px 45px rgba(2,6,23,.10);
+  --shadow-soft: 0 10px 25px rgba(2,6,23,.08);
+
+  --radius: 16px;
+  --radius-sm: 12px;
+
+  --ring: 0 0 0 4px rgba(79,70,229,.18);
+  --ring-err: 0 0 0 4px rgba(220,38,38,.14);
+
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+
+body{
+  margin: 0;
+  font-family: var(--font);
+  color: var(--text);
+  background: #f6f8fc;
+}
+
+/* App shell */
+.app{
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+}
+
+/* Top bar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.brand{ display:flex; align-items:center; gap: 10px; min-width: 220px; }
+.logo{
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  background:
+    radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.55), transparent 60%),
+    linear-gradient(135deg, rgba(79,70,229,.92), rgba(22,163,74,.72));
+  box-shadow: var(--shadow-soft);
+}
+.brand h1{ margin:0; font-size: 16px; font-weight: 760; letter-spacing: .2px; line-height: 1.2; }
+.brand .sub{ margin:0; font-size: 12px; color: var(--muted); line-height: 1.2; }
+
+.statusbar{ flex: 1; display:flex; justify-content:flex-end; }
+
+/* Toast */
+.toast{
+  min-height: 44px;
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.92);
+  box-shadow: var(--shadow-soft);
+  max-width: 560px;
+  width: 100%;
+  justify-content: space-between;
+}
+.toast[hidden]{ display:none; }
+.toast .tleft{ display:flex; align-items:flex-start; gap:10px; min-width: 0; }
+.dot{
+  width: 10px; height: 10px; border-radius: 999px;
+  margin-top: 3px;
+  background: rgba(15,23,42,.25);
+  box-shadow: 0 0 0 4px rgba(15,23,42,.06);
+  flex: 0 0 auto;
+}
+.toast.ok .dot{ background: var(--success); box-shadow: 0 0 0 4px rgba(22,163,74,.14); }
+.toast.err .dot{ background: var(--danger); box-shadow: 0 0 0 4px rgba(220,38,38,.12); }
+.toast .tmsg{
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast button{
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor:pointer;
+  font-weight: 650;
+}
+.toast button:hover{ background: rgba(15,23,42,.04); }
+
+/* Layout */
+.layout{
+  display:grid;
+  grid-template-columns: 420px 1fr;
+  gap: 14px;
+  align-items:start;
+}
+
+/* Cards */
+.card{
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.cardHeader{
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid rgba(15,23,42,.08);
+  background: var(--panel-2);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+}
+.cardHeader h2{
+  margin:0;
+  font-size: 13px;
+  letter-spacing: .2px;
+  color: rgba(15,23,42,.78);
+  font-weight: 760;
+}
+.cardBody{ padding: 14px; }
+
+/* Sticky nav */
+.cardLeft{
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+}
+
+/* Inputs */
+.field{ margin-bottom: 12px; }
+label{
+  display:flex;
+  align-items:center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.req{
+  color: rgba(15,23,42,.78);
+  font-weight: 760;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(15,23,42,.03);
+  font-size: 11px;
+}
+input,select{
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.12);
+  background: #fff;
+  color: var(--text);
+  padding: 12px 12px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+}
+input::placeholder{ color: rgba(15,23,42,.40); }
+input:focus{
+  border-color: rgba(79,70,229,.45);
+  box-shadow: var(--ring);
+}
+.help{
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(15,23,42,.55);
+  line-height: 1.35;
+}
+
+/* Search dropdown */
+.searchWrap{ position: relative; }
+.dropdown{
+  position:absolute;
+  top: calc(100% + 8px);
+  left:0; right:0;
+  border-radius: 16px;
+  border: 1px solid rgba(15,23,42,.12);
+  background: #fff;
+  box-shadow: var(--shadow);
+  max-height: 340px;
+  overflow: auto;
+  display:none;
+  z-index: 30;
+}
+.dropItem{
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15,23,42,.06);
+  cursor:pointer;
+}
+.dropItem:hover{ background: rgba(79,70,229,.05); }
+.dropItem:last-child{ border-bottom:none; }
+.dropName{ font-weight: 720; font-size: 13px; }
+.dropMeta{ font-size: 12px; color: rgba(15,23,42,.58); margin-top: 4px; }
+
+/* Spinner in field */
+.inputWithSpinner{ position: relative; }
+.inputWithSpinner input{ padding-right: 44px; }
+.fieldSpinner{
+  position:absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display:none;
+  pointer-events:none;
+}
+.spinnerWheel{
+  width: 18px; height: 18px;
+  border: 3px solid rgba(15,23,42,.12);
+  border-top-color: rgba(79,70,229,.85);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin{ to { transform: rotate(360deg); } }
+
+/* Breadcrumbs */
+.crumbs{
+  margin-top: 6px;
+  padding: 10px 10px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: #fff;
+  border-radius: 14px;
+  font-size: 12px;
+  color: rgba(15,23,42,.70);
+  line-height: 1.35;
+  word-break: break-word;
+  user-select:none;
+}
+.crumbs a{
+  color: rgba(79,70,229,.95);
+  text-decoration:none;
+  font-weight: 650;
+  cursor:pointer;
+}
+.crumbs a:hover{ text-decoration: underline; }
+.crumbCurrent{
+  color: rgba(15,23,42,.92);
+  background: rgba(79,70,229,.08);
+  border: 1px solid rgba(79,70,229,.18);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 720;
+}
+.sep{ color: rgba(15,23,42,.32); padding: 0 6px; }
+
+/* List */
+.list{
+  margin-top: 10px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 287px;
+  overflow-y: auto;
+}
+.item{
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15,23,42,.06);
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  gap: 10px;
+  align-items:center;
+}
+.item:hover{ background: rgba(79,70,229,.04); }
+.item:last-child{ border-bottom:none; }
+.item .title{
+  font-size: 13px;
+  font-weight: 720;
+  color: rgba(15,23,42,.92);
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  min-width: 0;
+}
+.item .sub{
+  font-size: 12px;
+  color: rgba(15,23,42,.58);
+  margin-top: 2px;
+  font-weight: 500;
+}
+.muted{ color: rgba(15,23,42,.55); font-size: 12px; }
+.chip{
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(15,23,42,.03);
+  color: rgba(15,23,42,.72);
+  flex: 0 0 auto;
+}
+
+/* Right: camera */
+.cameraWrap{ position: relative; }
+video{
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid rgba(15,23,42,.12);
+  /* background: lightgrey; */
+  box-shadow: 0 12px 30px rgba(2,6,23,.10);
+}
+.camOverlay{
+  position:absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+}
+#cameraSelect{
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.14);
+  background: rgba(255,255,255,.85);
+  color: rgba(15,23,42,.92);
+  padding: 10px 10px;
+  font-size: 13px;
+  outline: none;
+  backdrop-filter: blur(10px);
+} 
+#cameraSelect:focus{ box-shadow: var(--ring); border-color: rgba(79,70,229,.45); } */
+#cameraSelect option{ color:#000; }
+
+#clientDropdown{
+  width: 100%;
+  border-radius: 14px;
+  /* border: 1px solid rgba(15,23,42,.12); */
+  background: #fff;
+  color: rgba(15,23,42,.92);
+  padding: 12px 12px;
+  font-size: 15px;
+  outline: none;
+}
+#clientDropdown:focus{
+  border-color: rgba(79,70,229,.45);
+  box-shadow: var(--ring);
+}
+
+/* Buttons */
+.actions{
+  display:flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.btn{
+  border: 1px solid rgba(15,23,42,.12);
+  background: #fff;
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-weight: 780;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap: 10px;
+  transition: transform .05s ease, background .15s ease, border-color .15s ease, filter .15s ease;
+  user-select:none;
+}
+/* .btn:hover{ background: rgba(15,23,42, .2); } */
+.btn:active{ transform: translateY(1px); }
+.btnPrimary{
+  background: linear-gradient(135deg, rgba(79,70,229,.95), rgba(129,140,248,.85));
+  border-color: rgba(79,70,229,.35);
+  color: #fff;
+}
+.btnPrimary:hover, .btnSuccess:hover{ filter: brightness(1.1); }
+.btnSuccess{
+  background: linear-gradient(135deg, rgba(22,163,74,.95), rgba(16,185,129,.80));
+  border-color: rgba(22,163,74,.35);
+  color: #fff;
+}
+.btnDanger{
+  background: rgba(220,38,38,.06);
+  border-color: rgba(220,38,38,.18);
+  color: rgba(15,23,42,.90);
+}
+.btnDanger:hover{ background: rgba(220,38,38,.09); }
+.btn:disabled{
+  opacity: .55;
+  cursor: not-allowed;
+  transform:none;
+}
+
+/* Meta row */
+.metaRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  margin-top: 10px;
+  color: rgba(15,23,42,.65);
+  font-size: 12px;
+}
+
+/* Photos list */
+.photos{
+  margin-top: 12px;
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 16px;
+  overflow:hidden;
+  background: #fff;
+}
+.photosHeader{
+  display:flex;
+  justify-content:space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15,23,42,.06);
+  font-size: 12px;
+  color: rgba(15,23,42,.68);
+  font-weight: 720;
+  background: rgba(15,23,42,.02);
+}
+.photoRow{
+  display:grid;
+  grid-template-columns: 110px 1fr auto;
+  gap: 12px;
+  align-items:center;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(15,23,42,.06);
+}
+.photoRow:last-child{ border-bottom:none; }
+.thumb{
+  width: 100px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(15,23,42,.03);
+}
+.pname{
+  font-weight: 720;
+  font-size: 13px;
+  color: rgba(15,23,42,.92);
+  overflow:hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.psub{
+  margin-top: 4px;
+  font-size: 12px;
+  color: rgba(15,23,42,.58);
+}
+
+/* Busy overlay */
+#busyOverlay{
+  position: fixed;
+  inset: 0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index: 9999;
+  background: rgba(2,6,23,.25);
+  backdrop-filter: blur(6px);
+}
+body.busy > *:not(#busyOverlay){ filter: blur(3px); }
+.busyCard{
+  background: #fff;
+  border: 1px solid rgba(15,23,42,.12);
+  border-radius: 18px;
+  padding: 16px 16px;
+  min-width: 260px;
+  text-align:center;
+  box-shadow: var(--shadow);
+  color: rgba(15,23,42,.90);
+}
+.spinnerBig{
+  width: 30px; height: 30px;
+  border: 3px solid rgba(15,23,42,.12);
+  border-top-color: rgba(79,70,229,.85);
+  border-radius: 50%;
+  margin: 0 auto 12px auto;
+  animation: spin .9s linear infinite;
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .layout{ grid-template-columns: 1fr; }
+  .cardLeft{ position: relative; max-height: none; }
+  .list{ height: 320px; }
+  .toast{ max-width: none; }
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand" aria-label="App header">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Client Images</h1>
+          <p class="sub">Capture photos and submit to the correct folder</p>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <div id="toast" class="toast" hidden>
+          <div class="tleft">
+            <div class="dot" aria-hidden="true"></div>
+            <div id="msg" class="tmsg">Ready.</div>
+          </div>
+          <button type="button" id="toastClose" aria-label="Dismiss message">Dismiss</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- LEFT: navigator -->
+      <section class="card cardLeft" aria-label="Folder navigator">
+        <div class="cardHeader">
+          <h2>Destination</h2>
+          <span class="chip" id="navHint">Choose a folder</span>
+        </div>
+
+        <div class="cardBody">
+
+          <div class="field">
+            <label for="clientSelect">Client <span class="req">Required</span></label>
+            <select id="clientSelect" aria-label="Client">
+              <option value="">Loading clients…</option>
+            </select>
+            <!-- <div class="help">Select the client before capturing/submitting.</div> -->
+          </div>
+
+          <div class="field">
+            <label for="itag">ITag # <span class="req">Required</span></label>
+            <input id="itag" inputmode="text" placeholder="e.g., I123456" />
+            <!-- <div class="help">We’ll use this to name your photos automatically.</div> -->
+          </div>
+
+          <br>
+
+          <div class="field">
+            <label for="searchBox">Search folders</label>
+            <div class="searchWrap inputWithSpinner">
+              <input id="searchBox" placeholder="Type at least 2 characters…" autocomplete="off" />
+              <div id="searchSpinner" class="fieldSpinner" aria-hidden="true"><div class="spinnerWheel"></div></div>
+              <div id="searchDrop" class="dropdown" role="listbox" aria-label="Folder search results"></div>
+            </div>
+          </div>
+
+          <div class="crumbs" id="crumbs" aria-label="Breadcrumbs">Drives</div>
+
+          <div class="list" aria-label="Folder list">
+            <div id="listBody"></div>
+          </div>
+
+          <input id="targetFolderId" type="hidden" />
+        </div>
+      </section>
+
+      <!-- RIGHT: capture + review -->
+      <section class="card" aria-label="Camera and photos">
+        <div class="cardHeader">
+          <h2>Capture & Review</h2>
+          <span class="chip" id="capHint">Camera</span>
+        </div>
+
+        <div class="cardBody">
+          <div class="cameraWrap">
+            <video id="video" autoplay playsinline></video>
+            <div class="camOverlay">
+              <select id="cameraSelect" aria-label="Select camera">
+                <option value="">Loading cameras…</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions" aria-label="Actions">
+            <button class="btn btnPrimary" id="snapBtn" type="button">
+              <span aria-hidden="true">📸</span> Take photo
+            </button>
+            <button class="btn btnSuccess" id="submitBtn" type="button" disabled>
+              <span aria-hidden="true">✅</span> Submit
+            </button>
+          </div>
+
+          <div class="metaRow">
+            <div>Photos captured: <strong id="count">0</strong></div>
+            <div class="muted" id="submitRules">Add ITag + folder + at least 1 photo</div>
+          </div>
+
+          <div id="photoTableWrap"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <canvas id="canvas" style="display:none;"></canvas>
+
+  <div id="busyOverlay" aria-hidden="true">
+    <div class="busyCard">
+      <div class="spinnerBig"></div>
+      Submitting…
+    </div>
+  </div>
+
+<script>
+
+  const API_URL = "https://script.google.com/a/macros/inmar.com/s/AKfycbwqpMYNzYglYSY6t0k7OjSSVIeZFP8xrNAugdblRB299UozOYnKV9Taz84FHWNxQJx7/exec";
+
+  async function api(action, payload = {}) {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      body: JSON.stringify({
+        action,
+        ...payload
+      })
+    });
+
+    const json = await res.json();
+
+    if (!json.success) throw new Error(json.error);
+    return json.data;
+  }
+
+
+
+/* =========================================================
+   GLOBAL STATE (your original logic kept)
+========================================================= */
+let drives = [];
+let currentDrive = null;
+let currentFolderId = null;
+
+let stream = null;
+let images = [];
+let msgTimer = null;
+
+const childCache = new Map();
+const crumbCache = new Map();
+const SS_CHILD = "navChildCacheV3";
+const SS_CRUMB = "navCrumbCacheV3";
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+const toast = document.getElementById("toast");
+const toastClose = document.getElementById("toastClose");
+const msg = document.getElementById("msg");
+
+const clientSelect = document.getElementById("clientSelect");
+const itagEl = document.getElementById("itag");
+const crumbsEl = document.getElementById("crumbs");
+const listBody = document.getElementById("listBody");
+const targetFolderIdEl = document.getElementById("targetFolderId");
+
+const searchBox = document.getElementById("searchBox");
+const searchDrop = document.getElementById("searchDrop");
+const searchSpinner = document.getElementById("searchSpinner");
+
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const cameraSelect = document.getElementById("cameraSelect");
+const countSpan = document.getElementById("count");
+const photoTableWrap = document.getElementById("photoTableWrap");
+
+const navHint = document.getElementById("navHint");
+const capHint = document.getElementById("capHint");
+const submitRules = document.getElementById("submitRules");
+
+
+/* =========================================================
+   UI HELPERS
+========================================================= */
+function showToast(text, ok = true) {
+  if (msgTimer) { clearTimeout(msgTimer); msgTimer = null; }
+
+  toast.hidden = false;
+  toast.classList.toggle("ok", !!ok);
+  toast.classList.toggle("err", !ok);
+  msg.textContent = text;
+
+  msgTimer = setTimeout(() => {
+    toast.hidden = true;
+    toast.classList.remove("ok", "err");
+    msgTimer = null;
+  }, 10000);
+}
+toastClose.onclick = () => { toast.hidden = true; toast.classList.remove("ok","err"); };
+
+function setBusy(isBusy) {
+  const ov = document.getElementById("busyOverlay");
+  if (isBusy) {
+    document.body.classList.add("busy");
+    ov.style.display = "flex";
+  } else {
+    document.body.classList.remove("busy");
+    ov.style.display = "none";
+  }
+}
+
+function enforceItagFormat(val) {
+  val = (val || "").trim();
+  if (!val) return "";
+  return val.startsWith("I") ? val : "I" + val;
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+// function updateSubmitState() {
+//   const itag = itagEl.value.trim();
+//   const folderId = targetFolderIdEl.value.trim();
+//   const hasPhotos = images.length > 0;
+
+//   const rootDisallowed =
+//     !folderId ||
+//     folderId === "root" ||
+//     folderId === "MY_DRIVE" ||
+//     (currentDrive && folderId === currentDrive.id);
+
+//   const canSubmit = !rootDisallowed && !!itag && hasPhotos;
+//   document.getElementById("submitBtn").disabled = !canSubmit;
+
+//   // Friendly hints
+//   navHint.textContent = folderId ? "Folder selected" : "Choose a folder";
+//   capHint.textContent = stream ? "Live" : "No camera";
+//   submitRules.textContent = canSubmit
+//     ? "Ready to submit"
+//     : "Add ITag + folder + at least 1 photo";
+// }
+
+function updateSubmitState() {
+  const client = clientSelect?.value?.trim();
+  const itag = itagEl.value.trim();
+  const folderId = targetFolderIdEl.value.trim();
+  const hasPhotos = images.length > 0;
+
+  const rootDisallowed =
+    !folderId ||
+    folderId === "root" ||
+    folderId === "MY_DRIVE" ||
+    (currentDrive && folderId === currentDrive.id);
+
+  const canSubmit = !rootDisallowed && !!client && !!itag && hasPhotos;
+  document.getElementById("submitBtn").disabled = !canSubmit;
+
+  navHint.textContent = folderId ? "Folder selected" : "Choose a folder";
+  capHint.textContent = stream ? "Live" : "No camera";
+  submitRules.textContent = canSubmit
+    ? "Ready to submit"
+    : "Add Client + ITag + folder + at least 1 photo";
+}
+
+
+/* =========================================================
+   CACHE PERSISTENCE
+========================================================= */
+function cacheKeyChild(driveId, parentId) { return `${driveId}:${parentId}`; }
+function cacheKeyCrumb(driveId, folderId) { return `${driveId}:${folderId}`; }
+
+function loadCaches() {
+  try {
+    const c = JSON.parse(sessionStorage.getItem(SS_CHILD) || "{}");
+    Object.keys(c).forEach(k => childCache.set(k, c[k]));
+  } catch {}
+  try {
+    const c = JSON.parse(sessionStorage.getItem(SS_CRUMB) || "{}");
+    Object.keys(c).forEach(k => crumbCache.set(k, c[k]));
+  } catch {}
+}
+
+function saveCaches() {
+  try {
+    const o = {};
+    childCache.forEach((v, k) => (o[k] = v));
+    sessionStorage.setItem(SS_CHILD, JSON.stringify(o));
+  } catch {}
+  try {
+    const o = {};
+    crumbCache.forEach((v, k) => (o[k] = v));
+    sessionStorage.setItem(SS_CRUMB, JSON.stringify(o));
+  } catch {}
+}
+
+/* =========================================================
+   DRIVE NAVIGATION (same logic, slightly nicer rows)
+========================================================= */
+function getRootIdForDrive(d) { return d.id === "MY_DRIVE" ? "root" : d.id; }
+
+function renderDriveList() {
+  listBody.innerHTML = drives
+    .map(d => `
+      <div class="item" data-drive="${d.id}">
+        <div style="min-width:0">
+          <div class="title">🗂️ ${escapeHtml(d.name)}</div>
+          <div class="sub">${d.kind === "mydrive" ? "My Drive" : "Shared Drive"}</div>
+        </div>
+        <span class="chip">Open</span>
+      </div>
+    `)
+    .join("");
+
+  listBody.querySelectorAll(".item").forEach(el => {
+    el.onclick = () => {
+      const d = drives.find(x => x.id === el.dataset.drive);
+      if (d) selectDrive(d);
+    };
+  });
+}
+
+function renderFolderList(children) {
+  if (!children || children.length === 0) {
+    listBody.innerHTML = `<div class="item muted"><div class="title">No subfolders</div></div>`;
+    return;
+  }
+
+  listBody.innerHTML = children
+    .map(f => `
+      <div class="item" data-folder="${f.id}">
+        <div class="title">📁 ${escapeHtml(f.name)}</div>
+        <span class="chip">Open</span>
+      </div>
+    `)
+    .join("");
+
+  listBody.querySelectorAll(".item[data-folder]").forEach(el => {
+    el.onclick = () => navigateFolder(el.dataset.folder);
+  });
+}
+
+function renderCrumbs() {
+  const parts = [`<a data-drives>Drives</a>`];
+
+  if (!currentDrive) {
+    crumbsEl.innerHTML = parts.join("");
+    wireCrumbs();
+    return;
+  }
+
+  const rootId = getRootIdForDrive(currentDrive);
+  parts.push(` <span class="sep">/</span> `);
+
+  if (!currentFolderId || currentFolderId === rootId) {
+    parts.push(`<span class="crumbCurrent">${escapeHtml(currentDrive.name)}</span>`);
+  } else {
+    parts.push(`<a data-folder="${rootId}">${escapeHtml(currentDrive.name)}</a>`);
+  }
+
+  const ck = cacheKeyCrumb(currentDrive.id, currentFolderId);
+  const chain = crumbCache.get(ck) || [];
+
+  chain.forEach(c => {
+    parts.push(` <span class="sep">/</span> `);
+    if (c.id === currentFolderId) {
+      parts.push(`<span class="crumbCurrent">${escapeHtml(c.name)}</span>`);
+    } else {
+      parts.push(`<a data-folder="${c.id}">${escapeHtml(c.name)}</a>`);
+    }
+  });
+
+  crumbsEl.innerHTML = parts.join("");
+  wireCrumbs();
+}
+
+function wireCrumbs() {
+  crumbsEl.querySelector("[data-drives]")?.addEventListener("click", () => {
+    currentDrive = null;
+    currentFolderId = null;
+    targetFolderIdEl.value = "";
+    renderDriveList();
+    renderCrumbs();
+    updateSubmitState();
+  });
+
+  crumbsEl.querySelectorAll("[data-folder]").forEach(a => {
+    a.onclick = () => navigateFolder(a.dataset.folder);
+  });
+}
+
+function selectDrive(d) {
+  currentDrive = d;
+  currentFolderId = getRootIdForDrive(d);
+  targetFolderIdEl.value = currentFolderId;
+  renderCrumbs();
+  loadAndRenderChildren(currentFolderId);
+  updateSubmitState();
+}
+
+function navigateFolder(folderId) {
+  currentFolderId = folderId;
+  targetFolderIdEl.value = folderId;
+  renderCrumbs();
+  loadAndRenderChildren(folderId);
+  updateSubmitState();
+}
+
+// function loadAndRenderChildren(parentId) {
+//   const ck = cacheKeyChild(currentDrive.id, parentId);
+//   if (childCache.has(ck)) {
+//     renderFolderList(childCache.get(ck));
+//     return;
+//   }
+
+//   listBody.innerHTML = `<div class="item muted"><div class="title">Loading folders…</div></div>`;
+
+//   google.script.run
+//     .withSuccessHandler(children => {
+//       childCache.set(ck, children || []);
+//       saveCaches();
+//       renderFolderList(children || []);
+//     })
+//     .withFailureHandler(err => showToast(err.message || err, false))
+//     .listChildFolders(parentId, currentDrive.id);
+
+//   const rootId = getRootIdForDrive(currentDrive);
+//   if (parentId !== rootId) {
+//     const crumbKey = cacheKeyCrumb(currentDrive.id, parentId);
+//     if (!crumbCache.has(crumbKey)) {
+//       google.script.run
+//         .withSuccessHandler(chain => {
+//           crumbCache.set(crumbKey, chain || []);
+//           saveCaches();
+//           renderCrumbs();
+//         })
+//         .getFolderBreadcrumb(parentId);
+//     }
+//   }
+// }
+
+async function loadAndRenderChildren(parentId) {
+  const ck = cacheKeyChild(currentDrive.id, parentId);
+
+  if (childCache.has(ck)) {
+    renderFolderList(childCache.get(ck));
+    return;
+  }
+
+  listBody.innerHTML = `<div class="item muted"><div class="title">Loading folders…</div></div>`;
+
+  try {
+    const children = await api("listChildFolders", {
+      parentId,
+      driveId: currentDrive.id
+    });
+
+    childCache.set(ck, children || []);
+    saveCaches();
+    renderFolderList(children || []);
+
+  } catch (err) {
+    showToast(err.message, false);
+  }
+
+  const rootId = getRootIdForDrive(currentDrive);
+  if (parentId !== rootId) {
+    const crumbKey = cacheKeyCrumb(currentDrive.id, parentId);
+
+    if (!crumbCache.has(crumbKey)) {
+      try {
+        const chain = await api("getFolderBreadcrumb", { folderId: parentId });
+        crumbCache.set(crumbKey, chain || []);
+        saveCaches();
+        renderCrumbs();
+      } catch {}
+    }
+  }
+}
+
+/* =========================================================
+   SEARCH (same logic)
+========================================================= */
+let searchTimer = null;
+
+function hideSearchDrop() { searchDrop.style.display = "none"; }
+
+function showSearchDrop(items) {
+  if (!items || items.length === 0) {
+    searchDrop.innerHTML = `<div class="dropItem">No results</div>`;
+    searchDrop.style.display = "block";
+    return;
+  }
+
+  searchDrop.innerHTML = items
+    .map(x => `
+      <div class="dropItem" data-id="${x.id}" data-drive="${x.driveId}">
+        <div class="dropName">${escapeHtml(x.name)}</div>
+        <div class="dropMeta">${escapeHtml(x.driveId === "MY_DRIVE" ? "My Drive" : "Shared Drive")}</div>
+      </div>
+    `)
+    .join("");
+
+  searchDrop.style.display = "block";
+
+  searchDrop.querySelectorAll(".dropItem").forEach(el => {
+    el.onclick = () => {
+      hideSearchDrop();
+      const d =
+        drives.find(x => x.id === el.dataset.drive) ||
+        drives.find(x => x.id === "MY_DRIVE");
+      currentDrive = d;
+      currentFolderId = el.dataset.id;
+      targetFolderIdEl.value = currentFolderId;
+      renderCrumbs();
+      loadAndRenderChildren(currentFolderId);
+      updateSubmitState();
+    };
+  });
+}
+
+searchBox.addEventListener("input", () => {
+  const term = searchBox.value.trim();
+  clearTimeout(searchTimer);
+
+  if (term.length < 2) {
+    hideSearchDrop();
+    searchSpinner.style.display = "none";
+    return;
+  }
+
+  // searchTimer = setTimeout(() => {
+  //   searchSpinner.style.display = "block";
+  //   google.script.run
+  //     .withSuccessHandler(items => {
+  //       searchSpinner.style.display = "none";
+  //       showSearchDrop(items || []);
+  //     })
+  //     .withFailureHandler(err => {
+  //       searchSpinner.style.display = "none";
+  //       hideSearchDrop();
+  //       showToast(err.message || err, false);
+  //     })
+  //     .searchFolderSuggestions(term);
+  // }, 250);
+
+  searchTimer = setTimeout(async () => {
+    searchSpinner.style.display = "block";
+
+    try {
+      const items = await api("searchFolderSuggestions", { term });
+
+      searchSpinner.style.display = "none";
+      showSearchDrop(items || []);
+
+    } catch (err) {
+      searchSpinner.style.display = "none";
+      hideSearchDrop();
+      showToast(err.message, false);
+    }
+
+  }, 250);
+
+});
+
+document.addEventListener("click", e => {
+  if (!searchDrop.contains(e.target) && e.target !== searchBox) hideSearchDrop();
+});
+
+/* =========================================================
+   CAMERA (your working version kept, lightly adjusted)
+========================================================= */
+const CAM_KEY = "preferredCameraDeviceId";
+
+async function stopStream() {
+  if (stream) {
+    stream.getTracks().forEach(t => t.stop());
+    stream = null;
+  }
+  updateSubmitState();
+}
+
+async function getCameras() {
+  const devices = await navigator.mediaDevices.enumerateDevices();
+  return devices.filter(d => d.kind === "videoinput");
+}
+
+function populateCameraDropdown(cams, keepId = null) {
+  cameraSelect.innerHTML = `<option value="">Select camera…</option>`;
+  cams.forEach((cam, i) => {
+    const opt = document.createElement("option");
+    opt.value = cam.deviceId;
+    opt.textContent = (cam.label && cam.label.trim()) ? cam.label : `Camera ${i + 1}`;
+    cameraSelect.appendChild(opt);
+  });
+  if (keepId && cams.some(c => c.deviceId === keepId)) cameraSelect.value = keepId;
+}
+
+async function requestCameraPermission() {
+  try {
+    const tmp = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+    tmp.getTracks().forEach(t => t.stop());
+    return { granted: true };
+  } catch (e) {
+    const name = e?.name || "";
+    if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+      return { granted: false, reason: "denied" };
+    }
+    return { granted: true, reason: "device_failed", errorName: name };
+  }
+}
+
+async function startCamera(deviceId) {
+  await stopStream();
+  stream = await navigator.mediaDevices.getUserMedia({
+    video: deviceId ? { deviceId: { exact: deviceId } } : true,
+    audio: false
+  });
+  video.srcObject = stream;
+  updateSubmitState();
+}
+
+async function startFirstWorkingCamera(cams, preferredId = null) {
+  const order = [];
+  if (preferredId) order.push(preferredId);
+  cams.forEach(c => { if (c.deviceId && c.deviceId !== preferredId) order.push(c.deviceId); });
+
+  for (const id of order) {
+    try { await startCamera(id); return id; } catch(_) {}
+  }
+  return null;
+}
+
+async function ensureCameraReady(preferDeviceId = null) {
+  const perm = await requestCameraPermission();
+  if (!perm.granted) {
+    showToast("Camera permission required. If no prompt appeared, click anywhere or select a camera to retry.", false);
+    return false;
+  }
+
+  const cams0 = await getCameras();
+  const startedId = await startFirstWorkingCamera(cams0, preferDeviceId);
+
+  if (!startedId) {
+    showToast("Permission granted, but no camera could be started. Try Integrated Camera or check camera availability.", false);
+    return false;
+  }
+
+  await new Promise(r => setTimeout(r, 150));
+  const cams = await getCameras();
+
+  const saved = localStorage.getItem(CAM_KEY) || null;
+  const chosen =
+    (startedId && cams.some(c => c.deviceId === startedId)) ? startedId :
+    (preferDeviceId && cams.some(c => c.deviceId === preferDeviceId)) ? preferDeviceId :
+    (saved && cams.some(c => c.deviceId === saved)) ? saved :
+    (cams[0] ? cams[0].deviceId : null);
+
+  populateCameraDropdown(cams, chosen || null);
+
+  if (chosen) {
+    cameraSelect.value = chosen;
+    localStorage.setItem(CAM_KEY, chosen);
+
+    try { await startCamera(chosen); }
+    catch (e) {
+      showToast("Could not start selected camera: " + (e.message || e), false);
+      return false;
+    }
+
+    await new Promise(r => setTimeout(r, 120));
+    const cams2 = await getCameras();
+    populateCameraDropdown(cams2, chosen);
+
+    showToast("Camera ready.", true);
+    return true;
+  }
+
+  showToast("No cameras found.", false);
+  return false;
+}
+
+cameraSelect.addEventListener("change", async () => {
+  if (!cameraSelect.value) return;
+  await ensureCameraReady(cameraSelect.value);
+});
+
+(async function initCamera() {
+  try {
+    const cams = await getCameras();
+    populateCameraDropdown(cams, localStorage.getItem(CAM_KEY) || null);
+  } catch {}
+  await ensureCameraReady(null);
+})();
+
+/* =========================================================
+   PHOTOS (rendered as modern list instead of table)
+========================================================= */
+function takePhoto() {
+  if (!stream) return showToast("Camera not started.", false);
+
+  const w = video.videoWidth;
+  const h = video.videoHeight;
+  if (!w || !h) return showToast("Camera is warming up—try again in a second.", false);
+
+  canvas.width = 1280;
+  canvas.height = Math.round((h / w) * 1280);
+  canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+
+  images.push(canvas.toDataURL("image/jpeg", 0.85));
+  renderPhotoList();
+}
+
+function renderPhotoList() {
+  countSpan.textContent = images.length;
+
+  if (!images.length) {
+    photoTableWrap.innerHTML = "";
+    updateSubmitState();
+    return;
+  }
+
+  photoTableWrap.innerHTML = `
+    <div class="photos" role="list" aria-label="Captured photos">
+      <div class="photosHeader">
+        <div>Preview</div>
+        <div>Filename</div>
+      </div>
+      ${images.map((src, i) => {
+        const name = `${escapeHtml(itagEl.value || "Photo")}_${i + 1}.jpg`;
+        return `
+          <div class="photoRow" role="listitem">
+            <img class="thumb" src="${src}" alt="Captured photo ${i + 1}">
+            <div style="min-width:0">
+              <div class="pname">${name}</div>
+              <div class="psub">JPEG • compressed for upload</div>
+            </div>
+            <button class="btn btnDanger" type="button" data-i="${i}" aria-label="Delete photo ${i + 1}">
+              🗑️ Delete
+            </button>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  photoTableWrap.querySelectorAll("[data-i]").forEach(btn => {
+    btn.onclick = () => {
+      images.splice(+btn.dataset.i, 1);
+      renderPhotoList();
+    };
+  });
+
+  updateSubmitState();
+}
+
+// function submit() {
+//   const payload = {
+//     client: clientSelect.value.trim(),
+//     itag: itagEl.value.trim(),
+//     targetFolderId: targetFolderIdEl.value.trim(),
+//     images
+//   };
+
+//   setBusy(true);
+//   google.script.run
+//     .withSuccessHandler((res) => {
+//       setBusy(false);
+//       itagEl.value = "";
+//       searchBox.value = "";
+//       showToast("Submitted successfully.", true);
+
+//       // optional: show folder link in toast
+//       // showToast(`Submitted. Folder: ${res.folderUrl}`, true);
+
+//       images = [];
+//       renderPhotoList();
+//     })
+//     .withFailureHandler(err => {
+//       setBusy(false);
+//       showToast(err.message || err, false);
+//     })
+//     .submitCapture(payload);
+// }
+
+async function submit() {
+  const payload = {
+    client: clientSelect.value.trim(),
+    itag: itagEl.value.trim(),
+    targetFolderId: targetFolderIdEl.value.trim(),
+    images
+  };
+
+  setBusy(true);
+
+  try {
+    const res = await api("submitCapture", { payload });
+
+    setBusy(false);
+    itagEl.value = "";
+    searchBox.value = "";
+
+    showToast("Submitted successfully.", true);
+
+    images = [];
+    renderPhotoList();
+
+  } catch (err) {
+    setBusy(false);
+    showToast(err.message, false);
+  }
+}
+
+/* =========================================================
+   INIT
+========================================================= */
+
+sessionStorage.removeItem(SS_CHILD);
+sessionStorage.removeItem(SS_CRUMB);
+
+loadCaches();
+
+// google.script.run
+//   .withSuccessHandler(list => {
+//     drives = list || [{ id: "MY_DRIVE", name: "My Drive", kind: "mydrive" }];
+//     renderDriveList();
+//     renderCrumbs();
+//     showToast("Select a drive.", true);
+//     updateSubmitState();
+//   })
+//   .listDrives();
+
+(async function () {
+  try {
+    const list = await api("listDrives");
+
+    drives = list || [{ id: "MY_DRIVE", name: "My Drive", kind: "mydrive" }];
+    renderDriveList();
+    renderCrumbs();
+    showToast("Select a drive.", true);
+    updateSubmitState();
+
+  } catch (err) {
+    showToast(err.message, false);
+  }
+})();
+
+// google.script.run
+//   .withSuccessHandler(clients => {
+//     const list = (clients || []).filter(Boolean);
+//     clientSelect.innerHTML = `<option value="">Select a client…</option>` +
+//       list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+//     updateSubmitState();
+//   })
+//   .withFailureHandler(err => showToast("Failed to load clients: " + (err.message || err), false))
+//   .listClients();
+
+(async function () {
+  try {
+    const clients = await api("listClients");
+
+    const list = (clients || []).filter(Boolean);
+    clientSelect.innerHTML = `<option value="">Select a client…</option>` +
+      list.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+    updateSubmitState();
+
+  } catch (err) {
+    showToast("Failed to load clients: " + err.message, false);
+  }
+})();
+
+// clientSelect.addEventListener("change", updateSubmitState);
+
+// clientSelect.addEventListener("change", () => {
+//   const client = clientSelect.value.trim();
+//   if (!client) return;
+
+//   showToast("Locating client folder...", true);
+
+//   google.script.run
+//     .withSuccessHandler(res => {
+
+//       currentDrive = {
+//         id: res.driveId,
+//         name: "QC Images Shared Drive",
+//         kind: "shareddrive"
+//       };
+
+//       currentFolderId = res.folderId;
+//       targetFolderIdEl.value = res.folderId;
+
+//       renderCrumbs();
+//       loadAndRenderChildren(res.folderId);
+
+//       crumbsEl.innerHTML = `
+//         <span>QC Images Shared Drive</span>
+//         <span class="sep">/</span>
+//         <span>Client Images</span>
+//         <span class="sep">/</span>
+//         <span>${client}</span>
+//         <span class="sep">/</span>
+//         <span class="crumbCurrent">${res.folderName}</span>
+//       `;
+
+//       navHint.textContent = "Folder selected";
+//       showToast("Client folder selected automatically.", true);
+//       updateSubmitState();
+//     })
+//     .withFailureHandler(err => {
+//       showToast(err.message || err, false);
+//     })
+//     .getClientImagesFolderId(client);
+// });
+
+clientSelect.addEventListener("change", async () => {
+  const client = clientSelect.value.trim();
+  if (!client) return;
+
+  showToast("Locating client folder...", true);
+
+  try {
+    const res = await api("getClientImagesFolderId", { clientName: client });
+
+    currentDrive = {
+      id: res.driveId,
+      name: "QC Images Shared Drive",
+      kind: "shareddrive"
+    };
+
+    currentFolderId = res.folderId;
+    targetFolderIdEl.value = res.folderId;
+
+    renderCrumbs();
+    loadAndRenderChildren(res.folderId);
+
+    crumbsEl.innerHTML = `
+      <span>QC Images Shared Drive</span>
+      <span class="sep">/</span>
+      <span>Client Images</span>
+      <span class="sep">/</span>
+      <span>${client}</span>
+      <span class="sep">/</span>
+      <span class="crumbCurrent">${res.folderName}</span>
+    `;
+
+    navHint.textContent = "Folder selected";
+    showToast("Client folder selected automatically.", true);
+    updateSubmitState();
+
+  } catch (err) {
+    showToast(err.message, false);
+  }
+});
+
+document.getElementById("snapBtn").onclick = takePhoto;
+document.getElementById("submitBtn").onclick = submit;
+
+itagEl.addEventListener("input", e => {
+  const f = enforceItagFormat(e.target.value);
+  if (e.target.value !== f) e.target.value = f;
+  updateSubmitState();
+});
+
+// Optional: keyboard shortcut for power users
+document.addEventListener("keydown", (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "enter") {
+    if (!document.getElementById("submitBtn").disabled) submit();
+  }
+});
+</script>
+</body>
+</html>
